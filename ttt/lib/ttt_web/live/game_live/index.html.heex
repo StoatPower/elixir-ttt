@@ -1,0 +1,33 @@
+<.header>
+  Listing Games
+  <:actions>
+    <.link patch={~p"/games/new"}>
+      <.button>New Game</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.table
+  id="games"
+  rows={@streams.games}
+  row_click={fn {_id, game} -> JS.navigate(~p"/games/#{game}") end}
+>
+  <:action :let={{_id, game}}>
+    <div class="sr-only">
+      <.link navigate={~p"/games/#{game}"}>Show</.link>
+    </div>
+  </:action>
+</.table>
+
+<!--
+<.modal :if={@live_action in [:new]} id="game-modal" show on_cancel={JS.patch(~p"/games")}>
+  <.live_component
+    module={TttWeb.GameLive.FormComponent}
+    id={@game.id || :new}
+    title={@page_title}
+    action={@live_action}
+    game={@game}
+    patch={~p"/games"}
+  />
+</.modal>
+-->

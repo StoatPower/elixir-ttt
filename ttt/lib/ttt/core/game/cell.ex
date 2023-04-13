@@ -1,5 +1,5 @@
-defmodule Ttt.Game.Cell do
-  alias Ttt.Game.Marker
+defmodule Ttt.Core.Game.Cell do
+  alias Ttt.Core.Game.Marker
 
   @type cell() :: {key(), state()}
 

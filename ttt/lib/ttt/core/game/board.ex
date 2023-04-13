@@ -1,5 +1,5 @@
-defmodule Ttt.Game.Board do
-  alias Ttt.Game.{Cell, Player}
+defmodule Ttt.Core.Game.Board do
+  alias Ttt.Core.Game.{Cell, Player}
 
   def new() do
     range = 0..2

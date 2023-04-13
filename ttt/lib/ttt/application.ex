@@ -13,9 +13,9 @@ defmodule Ttt.Application do
       # Start the PubSub system
       {Phoenix.PubSub, name: Ttt.PubSub},
       # Start the Endpoint (http/https)
-      TttWeb.Endpoint
+      TttWeb.Endpoint,
       # Start a worker by calling: Ttt.Worker.start_link(arg)
-      # {Ttt.Worker, arg}
+      {Ttt.Games.Supervisor, []}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
