@@ -4,6 +4,14 @@ defmodule Ttt.Games.Game.GameServer do
   alias Ttt.Core.Game
   alias Ttt.Games.Game.GameRegistry
 
+  defstruct ~w(id name game)a
+
+  @type t :: %__MODULE__{
+    id: binary(),
+    name: binary(),
+    game: Game.t()
+  }
+
   ###
   ### API
   ###
@@ -54,6 +62,7 @@ defmodule Ttt.Games.Game.GameServer do
 
   @impl true
   def init(init_args) do
+
     player_1 = Keyword.fetch!(init_args, :player_1)
     player_2 = Keyword.get(init_args, :player_2)
 
@@ -96,5 +105,10 @@ defmodule Ttt.Games.Game.GameServer do
 
   defp via(game_name) do
     {:via, Registry, {GameRegistry, key(game_name)}}
+  end
+
+  defp random_game_id() do
+    :crypto.strong_rand_bytes(5)
+    |> Base.url_encode64(padding: false)
   end
 end
